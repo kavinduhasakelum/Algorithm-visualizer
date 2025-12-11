@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-sort-amount-down"></i> Algorithm Visualizer</h1>
+            <p class="subtitle">Visualize how sorting and pathfinding algorithms work</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls">
+                <div class="control-group">
+                    <h3><i class="fas fa-sliders-h"></i> Array Controls</h3>
+                    <div class="input-group">
+                        <label for="arraySize">Array Size:</label>
+                        <input type="range" id="arraySize" min="5" max="100" value="30">
+                        <span id="sizeValue">30</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="speed">Speed:</label>
+                        <input type="range" id="speed" min="1" max="100" value="50">
+                        <span id="speedValue">Medium</span>
+                    </div>
+                    <button id="generateArray" class="btn">
+                        <i class="fas fa-random"></i> Generate New Array
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <h3><i class="fas fa-sort"></i> Sorting Algorithms</h3>
+                    <div class="algorithm-buttons">
+                        <button class="algo-btn" data-algo="bubbleSort">
+                            <i class="fas fa-sort-amount-up"></i> Bubble Sort
+                        </button>
+                        <button class="algo-btn" data-algo="selectionSort">
+                            <i class="fas fa-exchange-alt"></i> Selection Sort
+                        </button>
+                        <button class="algo-btn" data-algo="insertionSort">
+                            <i class="fas fa-arrow-right"></i> Insertion Sort
+                        </button>
+                        <button class="algo-btn" data-algo="mergeSort">
+                            <i class="fas fa-code-branch"></i> Merge Sort
+                        </button>
+                        <button class="algo-btn" data-algo="quickSort">
+                            <i class="fas fa-bolt"></i> Quick Sort
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3><i class="fas fa-play"></i> Actions</h3>
+                    <div class="action-buttons">
+                        <button id="startSort" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Sorting
+                        </button>
+                        <button id="pauseSort" class="btn" disabled>
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button id="reset" class="btn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    <div class="stats">
+                        <p>Comparisons: <span id="comparisons">0</span></p>
+                        <p>Swaps: <span id="swaps">0</span></p>
+                        <p>Time: <span id="time">0</span>ms</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization">
+                <div class="array-container" id="arrayContainer"></div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="box unsorted"></div>
+                        <span>Unsorted</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="box comparing"></div>
+                        <span>Comparing</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="box sorted"></div>
+                        <span>Sorted</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="box pivot"></div>
+                        <span>Pivot (Quick Sort)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3><i class="fas fa-info-circle"></i> Algorithm Explanation</h3>
+                <div id="algorithmInfo">
+                    <p>Select an algorithm to see how it works step by step.</p>
+                </div>
+                <div class="complexity">
+                    <h4>Time Complexity:</h4>
+                    <div class="complexity-row">
+                        <span>Best:</span> <code id="bestCase">-</code>
+                    </div>
+                    <div class="complexity-row">
+                        <span>Average:</span> <code id="avgCase">-</code>
+                    </div>
+                    <div class="complexity-row">
+                        <span>Worst:</span> <code id="worstCase">-</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with <i class="fas fa-heart"></i> by [Kavindu] • 
+               <a href="https://github.com/yourusername/algorithm-visualizer" target="_blank">
+                   <i class="fab fa-github"></i> View on GitHub
+               </a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
